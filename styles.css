@@ -264,3 +264,29 @@ h1 { margin-bottom: 23px; font: clamp(64px, 9.7vw, 132px)/.79 var(--display); le
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Token face visibility fix: keep the full transparent PNG above its backdrop. */
+.mascot-stage {
+  isolation: isolate;
+  overflow: visible;
+  aspect-ratio: 1.49 / 1;
+}
+.mascot-halo,
+.mascot-shadow {
+  z-index: 0;
+}
+.mascot {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  object-position: center;
+  clip-path: none;
+}
+.mascot-caption {
+  z-index: 3;
+}
