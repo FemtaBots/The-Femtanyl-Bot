@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a090d">
+  <meta name="description" content="FEMTA//PING is an unofficial Discord bot concept for Femtanyl release alerts, community pings, and more.">
+  <title>FEMTA//PING — catch the next drop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <div class="topline">
+    <span class="topline__left"><span class="live-dot"></span> FAN-MADE SIGNAL SERVICE</span>
+    <span class="topline__right">NO OFFICIAL AFFILIATION <span class="topline__slash">///</span> EST. 20XX</span>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="FEMTA Ping home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img">
+          <path d="M8 5 25 18 32 12 39 18 56 5 52 46 42 57 32 50 22 57 12 46Z" fill="currentColor" stroke="#0a090d" stroke-width="3" stroke-linejoin="miter"/>
+          <path d="m18 31 9 2m10 0 9-2" stroke="#0a090d" stroke-width="4" stroke-linecap="square"/>
+          <path d="m25 42 7 5 7-5" fill="none" stroke="#ff367f" stroke-width="3" stroke-linecap="square"/>
+          <path d="M6 22 14 25M50 25l8-3" stroke="#d7ff4b" stroke-width="3"/>
+        </svg>
+      </span>
+      <span class="brand__word">FEMTA<span>//</span>PING</span>
+      <span class="brand__sub">A DROP-WATCHING MACHINE</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#signal">THE SIGNAL</a>
+      <a href="#features">WHAT IT DOES</a>
+      <a href="#faq">FAQ</a>
+      <button class="nav-cta" type="button" data-invite-button>ADD TO DISCORD <span>↗</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero__copy">
+        <div class="eyebrow"><span class="eyebrow__box">001</span> YOUR FEED IS ABOUT TO GET LOUDER</div>
+        <h1>DON'T<br><span class="headline-cut">MISS THE</span><br><span class="headline-pink">NEXT HIT<span class="asterisk">✳</span></span></h1>
+        <p class="hero__intro">New Femtanyl music should not have to find you three days late. FEMTA//PING is a fan-made Discord bot concept built to put the signal right in your server.</p>
+        <div class="hero__actions">
+          <button class="button button--pink" type="button" data-invite-button>ADD TO DISCORD <span class="button__arrow">↗</span></button>
+          <a class="button button--ghost" href="#features">SEE THE DAMAGE <span>↓</span></a>
+        </div>
+        <div class="hero__fineprint"><span class="tiny-cross">✳</span> NO SPAM. NO FAKE LEAKS. JUST THE DROP.</div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="visual-sticker sticker-top">TOO MUCH<br>ALL THE TIME</div>
+        <div class="visual-sticker sticker-side">VOL. 01<br>WATCH MODE</div>
+        <div class="mascot-stage">
+          <div class="mascot-halo"></div>
+          <div class="mascot-shadow"></div>
+          <svg class="mascot" viewBox="0 0 420 450" role="img" aria-label="Original angular cat-like mascot graphic">
+            <defs>
+              <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffdf5"/>
+                <stop offset=".62" stop-color="#e9e4ed"/>
+                <stop offset="1" stop-color="#b9b8cb"/>
+              </linearGradient>
+              <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter>
+            </defs>
+            <path d="M54 153 38 25 151 92 208 48 271 92 382 25 366 164 389 273 321 361 210 415 99 361 31 273Z" fill="#111018" stroke="#0a090d" stroke-width="18" stroke-linejoin="miter"/>
+            <path d="M65 153 56 57 151 113 207 72 268 113 364 57 354 160 374 268 309 344 210 392 111 344 46 268Z" fill="url(#face)" stroke="#fffdf5" stroke-width="8" stroke-linejoin="miter"/>
+            <path d="m79 173 64 29-34 20-40-18Z" fill="#ff367f"/>
+            <path d="m342 173-64 29 34 20 40-18Z" fill="#4766ff"/>
+            <path d="m112 226 70 12m126-12-70 12" stroke="#111018" stroke-width="17" stroke-linecap="square"/>
+            <path d="m181 295 29 24 29-24-11 60h-36Z" fill="#ff367f" stroke="#111018" stroke-width="8" stroke-linejoin="miter"/>
+            <path d="m181 294 29 24 29-24" fill="none" stroke="#111018" stroke-width="8" stroke-linecap="square"/>
+            <path d="m145 357 25-8 12 15 28-5 28 5 12-15 25 8-65 38Z" fill="#d7ff4b" stroke="#111018" stroke-width="7" stroke-linejoin="miter"/>
+            <path d="m36 265-25 16 32 6m330-22 25 16-32 6" fill="none" stroke="#ff367f" stroke-width="9" stroke-linecap="square"/>
+            <path d="M82 88 109 111m229-23-27 23" stroke="#d7ff4b" stroke-width="8"/>
+            <path d="M24 130 10 119m388 11 14-11M69 393l-15 19m282-19 15 19" stroke="#4766ff" stroke-width="7"/>
+          </svg>
+          <div class="mascot-caption">TOKEN-ISH<br><span>CHAOS COMPANION</span></div>
+        </div>
+        <div class="visual-tape">NEW MUSIC DETECTED = SERVER GOES FERAL</div>
+        <div class="visual-scribble" aria-hidden="true">XOXO<br>!!!</div>
+      </div>
+
+      <div class="hero__index"><span>F/P — 001</span><span>SCROLL TO TUNE IN ↓</span><span>NOT A LABEL / NOT MANAGEMENT</span></div>
+    </section>
+
+    <div class="ticker" aria-label="Femtanyl fan-made alert bot">
+      <div class="ticker__track">
+        <span>KEEP YOUR EARS OPEN</span><b>✳</b><span>NEW TRACKS. ZERO DELAY.</span><b>✳</b><span>KEEP YOUR EARS OPEN</span><b>✳</b><span>NEW TRACKS. ZERO DELAY.</span><b>✳</b>
+        <span>KEEP YOUR EARS OPEN</span><b>✳</b><span>NEW TRACKS. ZERO DELAY.</span><b>✳</b><span>KEEP YOUR EARS OPEN</span><b>✳</b><span>NEW TRACKS. ZERO DELAY.</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="signal section-wrap" id="signal">
+      <div class="section-heading">
+        <div><span class="section-no">[ 01 / THE SIGNAL ]</span><h2>WHEN IT DROPS.<br><em>YOU KNOW.</em></h2></div>
+        <p class="section-heading__note">A tiny notification with a big main-character complex.</p>
+      </div>
+
+      <div class="signal-panel">
+        <div class="signal-panel__top">
+          <span><span class="live-dot live-dot--pink"></span> SIGNAL MONITOR</span>
+          <span class="mono">FMTP-001 / PREVIEW</span>
+        </div>
+        <div class="signal-panel__body">
+          <div class="signal-visual">
+            <div class="signal-ring signal-ring--one"></div><div class="signal-ring signal-ring--two"></div>
+            <div class="signal-core">F<span>/</span>P</div>
+            <span class="signal-cross signal-cross--a">✳</span><span class="signal-cross signal-cross--b">×</span>
+          </div>
+          <div class="signal-copy">
+            <div class="signal-label">CURRENT STATUS <span class="status-pill">AWAITING CONNECTION</span></div>
+            <h3>NO NEW SIGNAL.<br><span>YET.</span></h3>
+            <p>This panel is a visual preview. Live release data will appear here once the bot's monitoring service is connected.</p>
+            <div class="signal-meta"><span>FEED: NOT CONNECTED</span><span>LATENCY: —</span><span>MOOD: IMPATIENT</span></div>
+          </div>
+        </div>
+        <div class="signal-panel__bottom"><span>DON'T TRUST SCREENSHOTS OF FAKE DROPS.</span><span>END OF TRANSMISSION <b>✳</b></span></div>
+      </div>
+    </section>
+
+    <section class="features section-wrap" id="features">
+      <div class="section-heading section-heading--features">
+        <div><span class="section-no">[ 02 / WHAT IT DOES ]</span><h2>LESS SCROLLING.<br><em>MORE LISTENING.</em></h2></div>
+        <div class="features-stamp">BUILT FOR<br>THE WAITING<br>ROOM <span>★</span></div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card--big">
+          <div class="feature-card__top"><span>01 — THE MAIN EVENT</span><span class="feature-icon">↯</span></div>
+          <div class="feature-graphic graphic-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>INSTANT<br>DROP PINGS</h3>
+          <p>When a new Femtanyl release is detected by the connected feed, your chosen Discord channel gets the heads-up.</p>
+          <span class="card-tag">NO MORE “WAIT, WHEN?”</span>
+        </article>
+        <article class="feature-card feature-card--yellow">
+          <div class="feature-card__top"><span>02 — YOUR SERVER, YOUR RULES</span><span class="feature-icon">⌁</span></div>
+          <div class="feature-graphic graphic-target"><span>◎</span><b>YOU<br>CHOOSE</b></div>
+          <h3>YOUR CHANNEL.<br>YOUR VOLUME.</h3>
+          <p>Keep the chaos in one place. Set the destination for release notifications instead of flooding every chat.</p>
+          <span class="card-tag">PICK THE LANDING ZONE</span>
+        </article>
+        <article class="feature-card feature-card--blue">
+          <div class="feature-card__top"><span>03 — THE RECEIPTS</span><span class="feature-icon">▤</span></div>
+          <div class="feature-graphic graphic-sticker"><span>LOG<br>IT.</span><small>001—∞</small></div>
+          <h3>KEEP THE<br>RECEIPTS.</h3>
+          <p>A tidy release log can make it easy to look back at what landed and when. No archaeology in chat history.</p>
+          <span class="card-tag">A LITTLE MUSIC HISTORY</span>
+        </article>
+      </div>
+      <p class="feature-footnote"><span>✳</span> FEATURE NOTE: ALERTS, CHANNEL SETTINGS, AND RELEASE HISTORY DEPEND ON THE BOT BUILD AND ITS CONNECTED DATA SOURCES.</p>
+    </section>
+
+    <section class="how section-wrap">
+      <div class="how__left"><span class="section-no">[ 03 / HOW TO GET IN ]</span><h2>THREE STEPS.<br><em>THEN WAIT.</em></h2><p>Set up the signal once. After that, let the bot do the refreshing while you do literally anything else.</p><button class="text-link" type="button" data-invite-button>GET THE BOT <span>↗</span></button></div>
+      <div class="steps">
+        <article class="step"><span class="step__no">01</span><div><h3>INVITE THE LITTLE MENACE</h3><p>Add FEMTA//PING to a Discord server you manage.</p></div><span class="step__icon">↗</span></article>
+        <article class="step"><span class="step__no">02</span><div><h3>CHOOSE THE DROP ZONE</h3><p>Set the channel where release alerts should appear.</p></div><span class="step__icon">⌖</span></article>
+        <article class="step"><span class="step__no">03</span><div><h3>GET ON WITH YOUR DAY</h3><p>When a new release is picked up, the server gets the ping.</p></div><span class="step__icon">✳</span></article>
+      </div>
+    </section>
+
+    <section class="faq section-wrap" id="faq">
+      <div class="faq__title"><span class="section-no">[ 04 / QUESTIONS ]</span><h2>OKAY, BUT<br><em>WHAT IF…?</em></h2><div class="faq-doodle">???</div></div>
+      <div class="faq-list">
+        <details open><summary>IS THIS AN OFFICIAL FEMTANYL BOT?<span>+</span></summary><p>Nope. This is an independent fan project and is not affiliated with, endorsed by, or managed by Femtanyl or their team.</p></details>
+        <details><summary>DOES IT ACTUALLY DETECT NEW SONGS YET?<span>+</span></summary><p>The website is the front-end concept. Real-time alerts need a working release-monitoring service connected to the Discord bot. The status panel will say so instead of pretending it is live.</p></details>
+        <details><summary>WILL IT PING FOR EVERY SOCIAL POST?<span>+</span></summary><p>The intended focus is new music. Other alert types can be added when their sources and bot commands are available.</p></details>
+        <details><summary>CAN I USE IT IN MY OWN SERVER?<span>+</span></summary><p>Yes, once the bot is deployed and its invite link is configured. You will need permission to add apps to that server.</p></details>
+      </div>
+    </section>
+
+    <section class="final-callout section-wrap">
+      <div class="final-callout__scribble">MAKE SOME<br>NOISE!!!</div>
+      <span class="section-no">[ END OF THE WAITING GAME ]</span>
+      <h2>STAY A LITTLE<br><span>TOO ONLINE.</span></h2>
+      <p>The next drop could happen while you're making a sandwich. Let's not make you find out last.</p>
+      <button class="button button--dark" type="button" data-invite-button>ADD TO DISCORD <span class="button__arrow">↗</span></button>
+      <div class="final-star">✳</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top">FEMTA<span>//</span>PING</a>
+    <div class="footer-links">
+      <a href="https://femtanyl.bandcamp.com/" target="_blank" rel="noopener">BANDCAMP ↗</a>
+      <a href="https://www.youtube.com/@Femtanyl03" target="_blank" rel="noopener">YOUTUBE ↗</a>
+      <a href="https://linktr.ee/femtanyl" target="_blank" rel="noopener">OFFICIAL LINKS ↗</a>
+    </div>
+    <div class="footer-note">A FAN PROJECT. NOT AFFILIATED WITH FEMTANYL.<br>MADE WITH TOO MUCH INTERNET ACCESS. © <span id="year">2026</span></div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
