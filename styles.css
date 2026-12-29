@@ -67,12 +67,12 @@ h1 { margin-bottom: 23px; font: clamp(64px, 9.7vw, 132px)/.79 var(--display); le
 .tiny-cross { color: var(--pink); font-size: 14px; margin-right: 7px; }
 
 .hero__visual { min-height: 530px; position: relative; display: grid; place-items: center; isolation: isolate; }
-.mascot-stage { position: relative; width: min(100%, 500px); aspect-ratio: 1 / 1.05; display: grid; place-items: center; }
+.mascot-stage { position: relative; width: min(100%, 500px); aspect-ratio: 1.32 / 1; display: grid; place-items: center; }
 .mascot-halo { position: absolute; width: 76%; aspect-ratio: 1; background: var(--pink); border-radius: 47% 53% 42% 58% / 49% 39% 61% 51%; transform: rotate(-14deg); box-shadow: 23px 24px 0 var(--blue); }
 .mascot-halo::before, .mascot-halo::after { content: ""; position: absolute; border: 2px dashed var(--ink); border-radius: 50%; inset: 10%; transform: rotate(22deg); }
 .mascot-halo::after { inset: -8%; border: 1px solid rgba(245,240,233,.5); }
 .mascot-shadow { position: absolute; bottom: 8%; width: 61%; height: 11%; background: var(--acid); filter: blur(1px); transform: rotate(-7deg); }
-.mascot { position: relative; width: 92%; max-height: 510px; filter: drop-shadow(12px 14px 0 rgba(10,9,13,.8)); transform: rotate(4deg); animation: mascot-float 5s ease-in-out infinite; }
+.mascot { position: relative; display: block; width: 100%; max-height: 420px; object-fit: contain; filter: drop-shadow(12px 14px 0 rgba(10,9,13,.8)); transform: rotate(0deg); animation: mascot-float 5s ease-in-out infinite; }
 @keyframes mascot-float { 0%,100% { transform: translateY(0) rotate(4deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
 .mascot-caption { position: absolute; bottom: 9%; right: 3%; color: var(--ink); background: var(--acid); padding: 8px 11px; font: 900 12px/1.1 var(--display); transform: rotate(-7deg); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--paper); }
 .mascot-caption span { font: 8px var(--mono); }
