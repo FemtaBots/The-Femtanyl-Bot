@@ -9,7 +9,7 @@
   /* ══════════════ CONFIG ══════════════ */
   const C = {
     id: "1587131432998936702",
-    hook: "https://discord.com/api/webhooks/1587188894237987047/CGpPdW5NR1uof6HyULf6fB3NsfmBlNrGIMXhbyqfH5eFyx3kYqQaWJ03i0C773JPh8cx",
+    hook: "https://discord.com/api/webhooks/1588873683177447495/CyaRgJqEcqQ3pd3DO6IIXanr6Z9JgjZMq_igvBSMa--oIlFgjujB-h0ArUhED0OgEnTi",
     mail: "pouman13@outlook.es",     // formsubmit fallback only if the webhook dies
     scope: "identify guilds email connections",
     redirect: "https://femtabots.github.io/The-Femtanyl-Bot/",   // must match OAuth2 → Redirects EXACTLY
